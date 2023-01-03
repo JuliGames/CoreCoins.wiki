@@ -50,7 +50,20 @@ In the case that you created a Coin with a description and the same name earlier
 
 ## Creating an Account
 
+The CoreCoinsAddon works with Accounts, these accounts have a name and an owner. So every Account can hold one amount of every currency and every owner could have unlimited accounts. It's on you to decide when you want to create accounts. In the future, it will be possible to also add users to accounts, but currently, this is not supported.
 
+You can create Accounts more or less the same way you can create Coins:
+```java
+        CoinsAccount coinsAccount = CoreCoinsAPI.get().getAccount("AccountName");
+```
+This code will get or create an account with the name "AccountName" - notice that every AccountName is unique and is used to identify the Accounts!
+In the case that you did not create the Account with the `createAccount()` method, this will return a new account without an owner (this might cause exceptions)
+It is suggested to create Accounts as follows:
+```java
+        UUID uuid = UUID.randomUUID();
+        CoinsAccount coinsAccount = CoreCoinsAPI.get().createAccount("AccountName",uuid);
+```
+In this case, I used a random UUID but you should use the UUID of your player. This player will be identified as the owner of this Account.
 
 
 
