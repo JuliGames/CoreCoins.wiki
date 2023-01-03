@@ -118,3 +118,5 @@ You can access them this way:
         CoinTransaction first = exchange.getFirst();
         CoinTransaction second = exchange.getSecond();
 ```
+
+You can also implement your own Exchanger with the `CoinExchanger` interface or with the ´SimpleCoinExchanger` abstract class. The Interface allows you to develop your completely custom exchange algorithm, the abstract class allows you to build your custom rate-based exchanger!
