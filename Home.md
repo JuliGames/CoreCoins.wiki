@@ -42,6 +42,15 @@ To create (or get one if already created) execute the following code:
 ```java
         Coin coin = CoreCoinsAPI.get().getCoin("Your Coin Name", "Description for your Coin");
 ```
+You can also use the shorter method without a description:
+```java
+        Coin coin = CoreCoinsAPI.get().getCoin("Your Coin Name");
+```
+In the case that you created a Coin with a description and the same name earlier then the second method will provide you with a Coin that can provide this description to you! (So you don't need to enter the description every time you want to get your Coin)!
+
+## Creating an Account
+
+
 
 
 
