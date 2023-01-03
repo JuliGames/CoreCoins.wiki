@@ -65,5 +65,28 @@ It is suggested to create Accounts as follows:
 ```
 In this case, I used a random UUID but you should use the UUID of your player. This player will be identified as the owner of this Account.
 
+## Adding or removing Currency from an Account
 
+If you want to simply add or remove Currency to an Account or to change the amount manually and do not want to transfer Currency between two Accounts then you can use two methods from `CoinsAccount`:
+
+Setting a new amount:
+```java
+        coinsAccount.setAmount(coin,700);
+```
+Changing the amount based on what is currently the amount in the Account:
+```java
+        coinsAccount.changeAmount(coin,integer -> integer - 1);
+```
+In this case, one of the given "coin" (Currency) would be removed. Make sure you know that you don't exceed the maximal Integer value: `2147483647`
+or to bring an Account below 0. In both cases it is very likely you will cause unwanted exceptions and issues!
+
+## Transfering Currency between two Accounts
+
+If you want to move Currency between two accounts I suggest using the `CoreCoinsAPI#transact()` method. This will ensure that the money is moved and will help you prevent duplication glitches.
+
+Here is an example of how to transfer 100 Coins of one currency from one Account to another:
+```java
+       CoreCoinsAPI.get().transact(coin,coinsAccount,coinsAccount1,100,uuid);
+```
+The UUID you set as the last parameter is called "initiator" and can be used to store who (a player?) caused the transfer. You can read this value later. If no player caused the transaction, then enter `null` here!
 
