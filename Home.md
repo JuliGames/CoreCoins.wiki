@@ -11,13 +11,37 @@ _You need to run a Core on the Paper / Velocity Server you want to use CoreCoins
 
 ## Creating and getting a Coin
 
-First, you need to make sure that your code executes only if the CoreCoinsCore is ready. You can do this for example by adding depend. entries on Paper or Velocity. If you want to do that, then you can use this information below:
+First, you need to make sure that your code executes only if the CoreCoinsCore is ready. You can do this for example by adding depend. entries on Paper or Velocity. If you want to do that, then you can use the information below:
 
 | Platform | Value             | Example Entry                                                       |
 |----------|-------------------|---------------------------------------------------------------------|
-| Paper    | PaperCoinsCore    | ```yml depend:   - PaperCoinsCore ```                               |
-| Velocity | velocitycoinscore | ```java dependencies =  @Dependency (id =  "velocitycoinscore") ``` |
+| Paper    | PaperCoinsCore    | ```depend:   - PaperCoinsCore ```                                   |
+| Velocity | velocitycoinscore | ```dependencies =  @Dependency (id =  "velocitycoinscore") ```      |
 
+The next step is to make sure that you import the CoreCoinsAPI via Maven (or your desired way of dependency management)
+
+```xml
+<repository>
+  <id>juligames-juligames</id>
+  <name>Juligames Maven</name>
+  <url>https://maven.juligames.net/juligames</url>
+</repository>
+```
+```xml
+<dependency>
+  <groupId>net.juligames.core.addons.coins</groupId>
+  <artifactId>CoreCoinsAPI</artifactId>
+  <version>desired version</version>
+</dependency>
+```
+
+Now you are ready to use the CoinsAPI and create your first Coin!
+
+To create (or get one if already created) execute the following code:
+
+```java
+        Coin coin = CoreCoinsAPI.get().getCoin("Your Coin Name", "Description for your Coin");
+```
 
 
 
