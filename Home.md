@@ -120,3 +120,15 @@ You can access them this way:
 ```
 
 You can also implement your own Exchanger with the `CoinExchanger` interface or with the ´SimpleCoinExchanger` abstract class. The Interface allows you to develop your completely custom exchange algorithm, the abstract class allows you to build your custom rate-based exchanger!
+
+## Aditional Features
+
+The API provides you of causing a lot of methods that are not discussed here like listing Accounts and Coins:
+```java
+        Collection<CoinsAccount> allAccounts = CoreCoinsAPI.get().getAllAccounts();
+        Collection<Coin> allCoins = CoreCoinsAPI.get().getAllCoins();
+        Collection<Coin> allCoinsStartingWithA = CoreCoinsAPI.get().getAllCoins(c -> c.getName().startsWith("a"));
+        Collection<CoinsAccount> allAccountsOwnedByUUID = CoreCoinsAPI.get().getAllAccounts(a -> a.getOwner().equals(uuid));
+```
+I suggest just exploring the features of the CoreCoinsAddon a bit!
+And don't forget if you encounter any issues, bugs, or problems you can always open an Issue or contact me via my [email](mailto://bentzin@tdrstudios.de)!
