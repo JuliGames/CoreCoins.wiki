@@ -99,3 +99,22 @@ If you want to know if the transaction was successful then you can use the `Coin
 ```
 The `CoinTransaction` provides you with some additional information to the ones you entered into the `transact()` method. For example, you can read out the `failures` that caused this transaction to fail.
 
+## Exchange between coins
+
+**The whole exchange process is currently experimental and may be vulnerable to duplication! Please report any issues here on GitHub!**
+
+If you want to change between two currencies it is suggested to use the `CoinExchanger`. The API provides you with a simple factor-based `StaticCoinExchanger` that changes money based on a set exchange rate.
+```java
+        StaticCoinExchanger exchanger = CoreCoinsAPI.get().getExchanger(coin, coin1, 1.5);
+        exchanger.exchange(coinsAccount,300);
+```
+This code will exchange 300 of "coin" to `1.5*300 = 450`of "coin1"!
+
+You can receive a `Pair` of two Transactions out of the `exchange() `method. These two `CoinTransactions` resemble the withdrawal and ingress from and to the account used in the exchange.
+
+You can access them this way:
+```java
+        Pair<CoinTransaction> exchange = exchanger.exchange(coinsAccount, 300);
+        CoinTransaction first = exchange.getFirst();
+        CoinTransaction second = exchange.getSecond();
+```
