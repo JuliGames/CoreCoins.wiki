@@ -90,3 +90,12 @@ Here is an example of how to transfer 100 Coins of one currency from one Account
 ```
 The UUID you set as the last parameter is called "initiator" and can be used to store who (a player?) caused the transfer. You can read this value later. If no player caused the transaction, then enter `null` here!
 
+If you want to know if the transaction was successful then you can use the `CoinsTransaction` that is returned by the `CoreCoinsAPI#transact`method:
+```java
+        CoinTransaction transaction = CoreCoinsAPI.get().transact(coin, coinsAccount, coinsAccount1, 100, uuid);
+        Date timestamp = transaction.timestamp();
+        boolean successful = transaction.successful();
+        Collection<TransactionException> failures = transaction.failures();
+```
+The `CoinTransaction` provides you with some additional information to the ones you entered into the `transact()` method. For example, you can read out the `failures` that caused this transaction to fail.
+
