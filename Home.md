@@ -123,7 +123,7 @@ You can also implement your own Exchanger with the `CoinExchanger` interface or 
 
 ## Aditional Features
 
-The API provides you of causing a lot of methods that are not discussed here like listing Accounts and Coins:
+The API provides you of course lot of methods that are not discussed here like listing Accounts and Coins:
 ```java
         Collection<CoinsAccount> allAccounts = CoreCoinsAPI.get().getAllAccounts();
         Collection<Coin> allCoins = CoreCoinsAPI.get().getAllCoins();
