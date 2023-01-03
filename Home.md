@@ -1,4 +1,4 @@
-# CpreCoins by Ture Bentzin
+# CoreCoins by Ture Bentzin
 
 The CoreCoinsAddon offers a clever way to manage multiple currencies and accounts on a Network.
 You don't need to take care of manual synchronization or data distribution. All required data management is performed automatically via the [JuliGamesCore](https://github.com/JuliGames/JuliGamesCore/wiki).
